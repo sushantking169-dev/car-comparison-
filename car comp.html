@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUV Selector Pro - ₹20 Lakh Expert Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #e5e5e5; }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .glass-panel { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2); }
+        .metric-bar { background: linear-gradient(90deg, #1e293b 0%, #334155 100%); height: 8px; border-radius: 4px; overflow: hidden; }
+        .metric-fill { height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); transition: width 1s ease; }
+        .recommendation-badge { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .perfect-match { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .hidden-section { display: none; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .comparison-checkbox:checked + div { border-color: #667eea; background: rgba(102, 126, 234, 0.1); }
+        .sticky-nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); background: rgba(10, 10, 10, 0.9); }
+        .price-highlight { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .tab-active { border-bottom: 2px solid #667eea; color: #667eea; }
+        .score-circle { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky-nav border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="car" class="w-8 h-8 text-indigo-500"></i>
+                    <span class="font-display text-xl font-bold tracking-tight">SUV<span class="text-indigo-500">Selector</span> Pro</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showSection('recommendation')" class="text-sm font-medium hover:text-indigo-400 transition">Top Pick</button>
+                    <button onclick="showSection('compare')" class="text-sm font-medium hover:text-indigo-400 transition">Compare All</button>
+                    <button onclick="showSection('calculator')" class="text-sm font-medium hover:text-indigo-400 transition">Cost Calculator</button>
+                    <button onclick="showSection('detailed')" class="text-sm font-medium hover:text-indigo-400 transition">Deep Dive</button>
+                </div>
+                <div class="text-sm font-mono text-gray-400">Budget: ₹18-22L</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Dynamic Recommendation -->
+    <div class="relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/20 via-purple-900/20 to-pink-900/20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+            
+            <div class="text-center mb-12">
+                <h1 class="font-display text-4xl md:text-6xl font-bold mb-4">
+                    Find Your Perfect SUV in <span class="gradient-text">₹20 Lakh Range</span>
+                </h1>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Expert analysis of 8 premium SUVs. Real-world data, ownership costs, and personalized recommendations based on your driving needs.
+                </p>
+            </div>
+
+            <!-- Quick Decision Matrix -->
+            <div id="recommendation" class="mb-8">
+                <div class="glass-panel rounded-2xl p-6 md:p-8 mb-8 border border-indigo-500/30">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="perfect-match px-3 py-1 rounded-full text-xs font-bold text-white uppercase tracking-wider">Top Recommendation</span>
+                                <span class="text-gray-400 text-sm">Based on ₹18-22L budget</span>
+                            </div>
+                            <h2 class="font-display text-3xl font-bold mb-2 text-white">Hyundai Creta <span class="text-indigo-400">SX(O) 1.5 Diesel</span></h2>
+                            <p class="text-gray-300 mb-4">The segment benchmark that balances everything perfectly. Premium features, proven reliability, excellent resale, and comfortable ride quality.</p>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                                <div class="bg-gray-900/50 p-3 rounded-lg">
+                                    <div class="text-xs text-gray-500 uppercase">On-Road Price</div>
+                                    <div class="font-bold text-white">₹19.8L</div>
+                                </div>
+                                <div class="bg-gray-900/50 p-3 rounded-lg">
+                                    <div class="text-xs text-gray-500 uppercase">Mileage</div>
+                                    <div class="font-bold text-green-400">21 kmpl</div>
+                                </div>
+                                <div class="bg-gray-900/50 p-3 rounded-lg">
+                                    <div class="text-xs text-gray-500 uppercase">Safety</div>
+                                    <div class="font-bold text-yellow-400">5-Star</div>
+                                </div>
+                                <div class="bg-gray-900/50 p-3 rounded-lg">
+                                    <div class="text-xs text-gray-500 uppercase">Service</div>
+                                    <div class="font-bold text-blue-400">Excellent</div>
+                                </div>
+                            </div>
+
+                            <button onclick="showSection('detailed')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-medium transition flex items-center gap-2">
+                                View Full Analysis <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div class="w-full md:w-80 h-48 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-indigo-500/10"></div>
+                            <div class="text-center z-10">
+                                <i data-lucide="car" class="w-16 h-16 text-indigo-400 mx-auto mb-2"></i>
+                                <div class="font-display text-2xl font-bold">Creta</div>
+                                <div class="text-sm text-gray-400">Segment Leader</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alternative Picks -->
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="glass-panel p-4 rounded-xl border-l-4 border-green-500 card-hover cursor-pointer" onclick="scrollToCar('xuv700')">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold">Mahindra XUV700</h3>
+                            <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Power King</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Best for tech enthusiasts. 200HP petrol, ADAS, dual screens.</p>
+                        <div class="mt-2 text-xs text-gray-500">₹19.5L • AX3 Petrol</div>
+                    </div>
+                    
+                    <div class="glass-panel p-4 rounded-xl border-l-4 border-blue-500 card-hover cursor-pointer" onclick="scrollToCar('seltos')">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold">Kia Seltos</h3>
+                            <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Tech Loaded</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Most features per rupee. 360° camera, ventilated seats, ADAS.</p>
+                        <div class="mt-2 text-xs text-gray-500">₹18.9L • GTX+</div>
+                    </div>
+
+                    <div class="glass-panel p-4 rounded-xl border-l-4 border-orange-500 card-hover cursor-pointer" onclick="scrollToCar('harrier')">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold">Tata Harrier</h3>
+                            <span class="text-xs bg-orange-500/20 text-orange-400 px-2 py-1 rounded">Safety First</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Safest Indian SUV. Safer Choice Award, Land Rover platform.</p>
+                        <div class="mt-2 text-xs text-gray-500">₹20.5L • Fearless+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+        <div class="glass-panel rounded-xl p-4 flex flex-wrap gap-3 items-center justify-between">
+            <div class="flex items-center gap-4 overflow-x-auto pb-2 md:pb-0">
+                <span class="text-sm font-medium text-gray-400 whitespace-nowrap">Filter by:</span>
+                <button onclick="filterCars('all')" class="filter-btn active px-4 py-1.5 rounded-full text-sm bg-indigo-600 text-white transition">All SUVs</button>
+                <button onclick="filterCars('mileage')" class="filter-btn px-4 py-1.5 rounded-full text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition">High Mileage</button>
+                <button onclick="filterCars('performance')" class="filter-btn px-4 py-1.5 rounded-full text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition">Performance</button>
+                <button onclick="filterCars('safety')" class="filter-btn px-4 py-1.5 rounded-full text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition">5-Star Safety</button>
+                <button onclick="filterCars('family')" class="filter-btn px-4 py-1.5 rounded-full text-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition">Family</button>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-gray-400">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                <span>Sort by Value Score</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Comparison Grid -->
+    <div id="compare" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="carGrid">
+            
+            <!-- Car 1: Hyundai Creta -->
+            <div class="car-card glass-panel rounded-2xl overflow-hidden card-hover" data-categories="family mileage safety" id="creta">
+                <div class="h-48 bg-gradient-to-br from-indigo-900/40 to-purple-900/40 relative p-6">
+                    <div class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">Best Overall</div>
+                    <div class="h-full flex flex-col justify-center items-center">
+                        <i data-lucide="car" class="w-16 h-16 text-indigo-400 mb-2"></i>
+                        <h3 class="font-display text-2xl font-bold text-white">Hyundai Creta</h3>
+                        <p class="text-indigo-300 text-sm">SX(O) 1.5 Diesel</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="price-highlight text-2xl font-display">₹19.8L</div>
+                        <div class="text-xs text-gray-500">On-road Delhi</div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Engine</span>
+                            <span class="font-medium">1.5L Diesel (115hp)</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Mileage</span>
+                            <span class="font-medium text-green-400">21 kmpl</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Safety</span>
+                            <span class="font-medium text-yellow-400">★★★★★</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Service</span>
+                            <span class="font-medium">1500+ centers</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Panoramic sunroof, ADAS</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Ventilated seats, Bose audio</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Excellent resale value</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="selectForComparison('creta')" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg text-sm font-medium transition">Compare</button>
+                        <button onclick="showDetails('creta')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-medium transition">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 2: Kia Seltos -->
+            <div class="car-card glass-panel rounded-2xl overflow-hidden card-hover" data-categories="performance tech" id="seltos">
+                <div class="h-48 bg-gradient-to-br from-blue-900/40 to-cyan-900/40 relative p-6">
+                    <div class="absolute top-4 right-4 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded">Tech King</div>
+                    <div class="h-full flex flex-col justify-center items-center">
+                        <i data-lucide="smartphone" class="w-16 h-16 text-blue-400 mb-2"></i>
+                        <h3 class="font-display text-2xl font-bold text-white">Kia Seltos</h3>
+                        <p class="text-blue-300 text-sm">GTX+ 1.5 Turbo</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="price-highlight text-2xl font-display">₹18.9L</div>
+                        <div class="text-xs text-gray-500">On-road Delhi</div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Engine</span>
+                            <span class="font-medium">1.5L Turbo (160hp)</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Mileage</span>
+                            <span class="font-medium text-green-400">17 kmpl</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Safety</span>
+                            <span class="font-medium text-yellow-400">★★★★★</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Service</span>
+                            <span class="font-medium">400+ centers</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>360° camera, ADAS Level 2</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Dual 10.25" displays</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Ventilated seats</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="selectForComparison('seltos')" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg text-sm font-medium transition">Compare</button>
+                        <button onclick="showDetails('seltos')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-medium transition">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 3: Mahindra XUV700 -->
+            <div class="car-card glass-panel rounded-2xl overflow-hidden card-hover" data-categories="performance tech" id="xuv700">
+                <div class="h-48 bg-gradient-to-br from-red-900/40 to-orange-900/40 relative p-6">
+                    <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Power King</div>
+                    <div class="h-full flex flex-col justify-center items-center">
+                        <i data-lucide="zap" class="w-16 h-16 text-red-400 mb-2"></i>
+                        <h3 class="font-display text-2xl font-bold text-white">Mahindra XUV700</h3>
+                        <p class="text-red-300 text-sm">AX3 2.0 Petrol</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="price-highlight text-2xl font-display">₹19.5L</div>
+                        <div class="text-xs text-gray-500">On-road Delhi</div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Engine</span>
+                            <span class="font-medium">2.0L Turbo (200hp)</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Mileage</span>
+                            <span class="font-medium text-yellow-400">13 kmpl</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Safety</span>
+                            <span class="font-medium text-yellow-400">★★★★★</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Service</span>
+                            <span class="font-medium">800+ centers</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Most powerful engine in class</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Dual 10.25" screens, ADAS</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>AWD option available</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="selectForComparison('xuv700')" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg text-sm font-medium transition">Compare</button>
+                        <button onclick="showDetails('xuv700')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-medium transition">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 4: Tata Harrier -->
+            <div class="car-card glass-panel rounded-2xl overflow-hidden card-hover" data-categories="safety family" id="harrier">
+                <div class="h-48 bg-gradient-to-br from-orange-900/40 to-red-900/40 relative p-6">
+                    <div class="absolute top-4 right-4 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded">Safest</div>
+                    <div class="h-full flex flex-col justify-center items-center">
+                        <i data-lucide="shield" class="w-16 h-16 text-orange-400 mb-2"></i>
+                        <h3 class="font-display text-2xl font-bold text-white">Tata Harrier</h3>
+                        <p class="text-orange-300 text-sm">Fearless+ 2.0 Diesel</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="price-highlight text-2xl font-display">₹20.5L</div>
+                        <div class="text-xs text-gray-500">On-road Delhi</div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Engine</span>
+                            <span class="font-medium">2.0L Diesel (170hp)</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Mileage</span>
+                            <span class="font-medium text-yellow-400">14 kmpl</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Safety</span>
+                            <span class="font-medium text-yellow-400">★★★★★ (GNCAP)</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Service</span>
+                            <span class="font-medium">1000+ centers</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Safer Choice Award (Global NCAP)</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Land Rover derived platform</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Premium 10 speaker audio</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="selectForComparison('harrier')" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg text-sm font-medium transition">Compare</button>
+                        <button onclick="showDetails('harrier')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-medium transition">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 5: Maruti Grand Vitara Hybrid -->
+            <div class="car-card glass-panel rounded-2xl overflow-hidden card-hover" data-categories="mileage family" id="vitara">
+                <div class="h-48 bg-gradient-to-br from-green-900/40 to-teal-900/40 relative p-6">
+                    <div class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">Mileage King</div>
+                    <div class="h-full flex flex-col justify-center items-center">
+                        <i data-lucide="leaf" class="w-16 h-16 text-green-400 mb-2"></i>
+                        <h3 class="font-display text-2xl font-bold text-white">Grand Vitara</h3>
+                        <p class="text-green-300 text-sm">Alpha+ Hybrid</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="price-highlight text-2xl font-display">₹19.2L</div>
+                        <div class="text-xs text-gray-500">On-road Delhi</div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Engine</span>
+                            <span class="font-medium">1.5L Hybrid (116hp)</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Mileage</span>
+                            <span class="font-medium text-green-400">27 kmpl</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Safety</span>
+                            <span class="font-medium text-yellow-400">★★★★☆</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Service</span>
+                            <span class="font-medium">4000+ centers</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Best-in-class fuel efficiency</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Silent EV mode in city</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>AWD option available</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="selectForComparison('vitara')" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg text-sm font-medium transition">Compare</button>
+                        <button onclick="showDetails('vitara')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-medium transition">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 6: Skoda Kushaq -->
+            <div class="car-card glass-panel rounded-2xl overflow-hidden card-hover" data-categories="performance safety" id="kushaq">
+                <div class="h-48 bg-gradient-to-br from-yellow-900/40 to-orange-900/40 relative p-6">
+                    <div class="absolute top-4 right-4 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded">Driver's Car</div>
+                    <div class="h-full flex flex-col justify-center items-center">
+                        <i data-lucide="gauge" class="w-16 h-16 text-yellow-400 mb-2"></i>
+                        <h3 class="font-display text-2xl font-bold text-white">Skoda Kushaq</h3>
+                        <p class="text-yellow-300 text-sm">Style 1.5 TSI</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="price-highlight text-2xl font-display">₹18.5L</div>
+                        <div class="text-xs text-gray-500">On-road Delhi</div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Engine</span>
+                            <span class="font-medium">1.5L TSI (150hp)</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Mileage</span>
+                            <span class="font-medium text-green-400">18 kmpl</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Safety</span>
+                            <span class="font-medium text-yellow-400">★★★★★</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Service</span>
+                            <span class="font-medium">200+ centers</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Best-in-class handling</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Solid European build quality</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>7-speed DSG transmission</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="selectForComparison('kushaq')" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg text-sm font-medium transition">Compare</button>
+                        <button onclick="showDetails('kushaq')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-medium transition">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 7: MG Astor -->
+            <div class="car-card glass-panel rounded-2xl overflow-hidden card-hover" data-categories="tech family" id="astor">
+                <div class="h-48 bg-gradient-to-br from-purple-900/40 to-pink-900/40 relative p-6">
+                    <div class="absolute top-4 right-4 bg-purple-500 text-white text-xs font-bold px-2 py-1 rounded">AI Inside</div>
+                    <div class="h-full flex flex-col justify-center items-center">
+                        <i data-lucide="bot" class="w-16 h-16 text-purple-400 mb-2"></i>
+                        <h3 class="font-display text-2xl font-bold text-white">MG Astor</h3>
+                        <p class="text-purple-300 text-sm">Savvy Pro 1.3 Turbo</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="price-highlight text-2xl font-display">₹17.8L</div>
+                        <div class="text-xs text-gray-500">On-road Delhi</div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Engine</span>
+                            <span class="font-medium">1.3L Turbo (140hp)</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Mileage</span>
+                            <span class="font-medium text-green-400">15 kmpl</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Safety</span>
+                            <span class="font-medium text-yellow-400">★★★★☆</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Service</span>
+                            <span class="font-medium">250+ centers</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>AI assistant with personal robot</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Level 2 ADAS, 360° camera</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Most affordable with ADAS</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="selectForComparison('astor')" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg text-sm font-medium transition">Compare</button>
+                        <button onclick="showDetails('astor')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-medium transition">Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 8: Honda Elevate -->
+            <div class="car-card glass-panel rounded-2xl overflow-hidden card-hover" data-categories="family mileage" id="elevate">
+                <div class="h-48 bg-gradient-to-br from-cyan-900/40 to-blue-900/40 relative p-6">
+                    <div class="absolute top-4 right-4 bg-cyan-500 text-white text-xs font-bold px-2 py-1 rounded">Value Pick</div>
+                    <div class="h-full flex flex-col justify-center items-center">
+                        <i data-lucide="badge-check" class="w-16 h-16 text-cyan-400 mb-2"></i>
+                        <h3 class="font-display text-2xl font-bold text-white">Honda Elevate</h3>
+                        <p class="text-cyan-300 text-sm">ZX ADAS</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="price-highlight text-2xl font-display">₹16.8L</div>
+                        <div class="text-xs text-gray-500">On-road Delhi</div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Engine</span>
+                            <span class="font-medium">1.5L Petrol (121hp)</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Mileage</span>
+                            <span class="font-medium text-green-400">15-17 kmpl</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Safety</span>
+                            <span class="font-medium text-yellow-400">★★★★★</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Service</span>
+                            <span class="font-medium">350+ centers</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Honda Sensing ADAS suite</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Spacious cabin, magic seats</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <i data-lucide="check" class="w-3 h-3 text-green-500"></i>
+                            <span>Low maintenance costs</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="selectForComparison('elevate')" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg text-sm font-medium transition">Compare</button>
+                        <button onclick="showDetails('elevate')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-medium transition">Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ownership Cost Calculator -->
+    <div id="calculator" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 hidden-section">
+        <div class="glass-panel rounded-2xl p-8 border border-indigo-500/20">
+            <h2 class="font-display text-2xl font-bold mb-6 flex items-center gap-2">
+                <i data-lucide="calculator" class="w-6 h-6 text-indigo-400"></i>
+                5-Year Ownership Cost Calculator
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Annual Driving Distance (km)</label>
+                        <input type="range" id="driveDistance" min="5000" max="30000" value="15000" class="w-full accent-indigo-500" oninput="updateCalculator()">
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span>5,000 km</span>
+                            <span id="distanceVal" class="text-indigo-400 font-bold">15,000 km</span>
+                            <span>30,000 km</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Fuel Type Preference</label>
+                        <select id="fuelType" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm" onchange="updateCalculator()">
+                            <option value="petrol">Petrol</option>
+                            <option value="diesel">Diesel</option>
+                            <option value="hybrid">Hybrid</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">City Traffic Conditions</label>
+                        <select id="traffic" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm" onchange="updateCalculator()">
+                            <option value="mixed">Mixed (City + Highway)</option>
+                            <option value="heavy">Heavy City Traffic</option>
+                            <option value="highway">Mostly Highway</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-gray-900/50 p-4 rounded-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-400">Most Economical</span>
+                            <span class="text-green-400 font-bold" id="ecoCar">Grand Vitara Hybrid</span>
+                        </div>
+                        <div class="text-2xl font-bold text-white mb-1" id="ecoCost">₹4.2 Lakhs</div>
+                        <div class="text-xs text-gray-500">5-year total (Fuel + Service)</div>
+                    </div>
+
+                    <div class="bg-gray-900/50 p-4 rounded-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-400">Most Expensive</span>
+                            <span class="text-red-400 font-bold" id="expCar">XUV700 Petrol</span>
+                        </div>
+                        <div class="text-2xl font-bold text-white mb-1" id="expCost">₹7.8 Lakhs</div>
+                        <div class="text-xs text-gray-500">5-year total (Fuel + Service)</div>
+                    </div>
+
+                    <div class="bg-indigo-900/20 p-4 rounded-lg border border-indigo-500/30">
+                        <div class="text-sm text-indigo-300 mb-1">Your Savings with Hybrid</div>
+                        <div class="text-3xl font-bold text-indigo-400" id="savings">₹3.6 Lakhs</div>
+                        <div class="text-xs text-gray-400 mt-1">Over 5 years vs Petrol SUV</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-gray-800">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="text-left text-gray-400 border-b border-gray-800">
+                                <th class="pb-2">Model</th>
+                                <th class="pb-2">Fuel Cost (5Y)</th>
+                                <th class="pb-2">Service Cost</th>
+                                <th class="pb-2">Total</th>
+                                <th class="pb-2">Rank</th>
+                            </tr>
+                        </thead>
+                        <tbody id="costTable" class="text-gray-300">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Analysis Section -->
+    <div id="detailed" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 hidden-section">
+        <div class="glass-panel rounded-2xl p-8">
+            <h2 class="font-display text-3xl font-bold mb-8">Expert Analysis: Top 3 Recommendations</h2>
+            
+            <!-- Deep Dive 1: Creta -->
+            <div class="mb-12 pb-12 border-b border-gray-800">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/3">
+                        <div class="bg-gradient-to-br from-indigo-900/40 to-purple-900/40 rounded-xl p-6 h-64 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-6xl font-display font-bold text-indigo-400 mb-2">#1</div>
+                                <div class="text-xl font-bold">Hyundai Creta</div>
+                                <div class="text-sm text-gray-400 mt-2">The Safe Bet</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-bold mb-4 text-indigo-400">Why It Wins Overall</h3>
+                        <div class="space-y-4 text-gray-300">
+                            <p>The Creta isn't the best at any single thing, but it's second-best at everything. This consistency makes it the smartest buy for most buyers in the ₹20 lakh range.</p>
+                            
+                            <div class="grid md:grid-cols-2 gap-4 mt-4">
+                                <div class="bg-gray-900/30 p-4 rounded-lg">
+                                    <h4 class="font-bold text-white mb-2 flex items-center gap-2">
+                                        <i data-lucide="thumbs-up" class="w-4 h-4 text-green-500"></i> Strengths
+                                    </h4>
+                                    <ul class="text-sm space-y-1 text-gray-400">
+                                        <li>• Best NVH levels in segment</li>
+                                        <li>• Cooled seats (rare under 20L)</li>
+                                        <li>• Paddle shifters on diesel AT</li>
+                                        <li>• 3-year unlimited km warranty</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-gray-900/30 p-4 rounded-lg">
+                                    <h4 class="font-bold text-white mb-2 flex items-center gap-2">
+                                        <i data-lucide="thumbs-down" class="w-4 h-4 text-red-500"></i> Weaknesses
+                                    </h4>
+                                    <ul class="text-sm space-y-1 text-gray-400">
+                                        <li>• No AWD option (unlike GV)</li>
+                                        <li>• Waiting periods up to 3 months</li>
+                                        <li>• Service costs higher than Maruti</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 p-4 bg-indigo-900/20 rounded-lg border border-indigo-500/20">
+                                <strong class="text-indigo-300">Expert Verdict:</strong> Buy if you want a hassle-free ownership experience with premium features. The diesel automatic is the sweet spot for highway users.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deep Dive 2: XUV700 -->
+            <div class="mb-12 pb-12 border-b border-gray-800">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/3">
+                        <div class="bg-gradient-to-br from-red-900/40 to-orange-900/40 rounded-xl p-6 h-64 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-6xl font-display font-bold text-red-400 mb-2">#2</div>
+                                <div class="text-xl font-bold">XUV700</div>
+                                <div class="text-sm text-gray-400 mt-2">The Enthusiast's Choice</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-bold mb-4 text-red-400">For the Tech-Savvy Driver</h3>
+                        <div class="space-y-4 text-gray-300">
+                            <p>No other SUV under ₹20 lakh offers 200HP, dual 10.25" screens, and ADAS. The XUV700 feels like a segment above, but you pay for it in fuel costs and potential electronics gremlins.</p>
+                            
+                            <div class="bg-gray-900/30 p-4 rounded-lg mt-4">
+                                <h4 class="font-bold text-white mb-2">Critical Buying Advice</h4>
+                                <p class="text-sm text-gray-400 mb-3">Avoid the base MX variant - it lacks essential safety features like ESC and TPMS. The AX3 at ₹19.5L is the minimum recommended variant.</p>
+                                <div class="flex gap-2">
+                                    <span class="px-2 py-1 bg-red-500/20 text-red-400 text-xs rounded">High Maintenance</span>
+                                    <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded">Long Waiting</span>
+                                    <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded">ADAS Standard</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deep Dive 3: Grand Vitara -->
+            <div>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/3">
+                        <div class="bg-gradient-to-br from-green-900/40 to-teal-900/40 rounded-xl p-6 h-64 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-6xl font-display font-bold text-green-400 mb-2">#3</div>
+                                <div class="text-xl font-bold">Grand Vitara</div>
+                                <div class="text-sm text-gray-400 mt-2">The Rational Buy</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-bold mb-4 text-green-400">The Financially Smart Choice</h3>
+                        <div class="space-y-4 text-gray-300">
+                            <p>If you drive 18,000+ km annually, the Grand Vitara Hybrid pays for its premium over the Creta within 3 years through fuel savings alone. Plus, Maruti's service network is unmatched.</p>
+                            
+                            <div class="bg-gray-900/30 p-4 rounded-lg mt-4">
+                                <h4 class="font-bold text-white mb-2">Fuel Savings Calculation</h4>
+                                <div class="grid grid-cols-3 gap-4 text-center">
+                                    <div>
+                                        <div class="text-2xl font-bold text-green-400">27</div>
+                                        <div class="text-xs text-gray-500">kmpl (hybrid)</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-2xl font-bold text-yellow-400">17</div>
+                                        <div class="text-xs text-gray-500">kmpl (avg petrol)</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-2xl font-bold text-indigo-400">₹75k</div>
+                                        <div class="text-xs text-gray-500">saved/year</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div id="comparisonModal" class="fixed inset-0 bg-black/80 hidden z-50 overflow-y-auto">
+        <div class="min-h-screen px-4 text-center">
+            <div class="fixed inset-0 transition-opacity" onclick="closeComparison()"></div>
+            
+            <span class="inline-block h-screen align-middle" aria-hidden="true">&#8203;</span>
+            
+            <div class="inline-block w-full max-w-6xl p-6 my-8 text-left align-middle transition-all transform glass-panel rounded-2xl shadow-xl border border-indigo-500/30">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-display font-bold">Head-to-Head Comparison</h3>
+                    <button onclick="closeComparison()" class="text-gray-400 hover:text-white">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <div class="overflow-x-auto" id="comparisonContent">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Car database with detailed specs
+        const carData = {
+            creta: {
+                name: "Hyundai Creta",
+                variant: "SX(O) 1.5 Diesel",
+                price: 1980000,
+                engine: "1.5L Diesel",
+                power: "115 HP",
+                torque: "250 Nm",
+                mileage: 21,
+                safety: 5,
+                service: 1500,
+                pros: ["Cooled seats", "BOSE audio", "Paddle shifters", "3yr warranty"],
+                cons: ["No AWD", "3-month wait", "Expensive service"],
+                description: "The segment benchmark with the best balance of features and reliability."
+            },
+            seltos: {
+                name: "Kia Seltos",
+                variant: "GTX+ 1.5 Turbo",
+                price: 1890000,
+                engine: "1.5L Turbo Petrol",
+                power: "160 HP",
+                torque: "253 Nm",
+                mileage: 17,
+                safety: 5,
+                service: 400,
+                pros: ["360° camera", "Dual displays", "Ventilated seats", "Turbo performance"],
+                cons: ["Stiff ride", "Average rear space", "Turbo lag below 2k RPM"],
+                description: "Most feature-loaded compact SUV with aggressive styling."
+            },
+            xuv700: {
+                name: "Mahindra XUV700",
+                variant: "AX3 2.0 Petrol",
+                price: 1950000,
+                engine: "2.0L Turbo Petrol",
+                power: "200 HP",
+                torque: "380 Nm",
+                mileage: 13,
+                safety: 5,
+                service: 800,
+                pros: ["200HP engine", "Dual screens", "ADAS standard", "AWD option"],
+                cons: ["Low mileage", "Electronics issues", "Long waiting period"],
+                description: "Most powerful and tech-loaded SUV in the segment."
+            },
+            harrier: {
+                name: "Tata Harrier",
+                variant: "Fearless+ 2.0 Diesel",
+                price: 2050000,
+                engine: "2.0L Diesel",
+                power: "170 HP",
+                torque: "350 Nm",
+                mileage: 14,
+                safety: 5,
+                service: 1000,
+                pros: ["Safest Indian SUV", "Land Rover platform", "Premium audio", "Build quality"],
+                cons: ["No petrol engine", "Heavy steering", "Average mileage"],
+                description: "Safest SUV with authentic SUV character and highway stability."
+            },
+            vitara: {
+                name: "Maruti Grand Vitara",
+                variant: "Alpha+ Hybrid",
+                price: 1920000,
+                engine: "1.5L Hybrid",
+                power: "116 HP",
+                torque: "141 Nm",
+                mileage: 27,
+                safety: 4,
+                service: 4000,
+                pros: ["27 kmpl mileage", "Silent EV mode", "AWD available", "Maruti service"],
+                cons: ["Low power", "CVT rubber band", "Average plastics"],
+                description: "Best fuel efficiency and lowest running costs in segment."
+            },
+            kushaq: {
+                name: "Skoda Kushaq",
+                variant: "Style 1.5 TSI",
+                price: 1850000,
+                engine: "1.5L TSI",
+                power: "150 HP",
+                torque: "250 Nm",
+                mileage: 18,
+                safety: 5,
+                service: 200,
+                pros: ["Best handling", "European build", "DSG gearbox", "Solid doors"],
+                cons: ["Small service network", "Expensive spares", "Rear space"],
+                description: "Driver's choice with best-in-class dynamics and build quality."
+            },
+            astor: {
+                name: "MG Astor",
+                variant: "Savvy Pro 1.3 Turbo",
+                price: 1780000,
+                engine: "1.3L Turbo",
+                power: "140 HP",
+                torque: "220 Nm",
+                mileage: 15,
+                safety: 4,
+                service: 250,
+                pros: ["AI assistant", "Cheapest ADAS", "360° camera", "Value price"],
+                cons: ["Small boot", "Average mileage", "Brand perception"],
+                description: "Most affordable way to get ADAS and premium features."
+            },
+            elevate: {
+                name: "Honda Elevate",
+                variant: "ZX ADAS",
+                price: 1680000,
+                engine: "1.5L Petrol",
+                power: "121 HP",
+                torque: "145 Nm",
+                mileage: 16,
+                safety: 5,
+                service: 350,
+                pros: ["Honda Sensing ADAS", "Magic seats", "Low maintenance", "Reliability"],
+                cons: ["No diesel", "Basic infotainment", "Road noise"],
+                description: "Safest and most sensible compact SUV with excellent resale."
+            }
+        };
+
+        let selectedCars = [];
+
+        function showSection(sectionId) {
+            // Hide all sections first
+            document.querySelectorAll('.hidden-section').forEach(el => el.classList.add('hidden-section'));
+            
+            // Show requested section
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.classList.remove('hidden-section');
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Update active nav state
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('text-indigo-400');
+            });
+        }
+
+        function filterCars(category) {
+            const cards = document.querySelectorAll('.car-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update button states
+            buttons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent.includes('All'))) {
+                    btn.classList.add('bg-indigo-600', 'text-white');
+                    btn.classList.remove('bg-gray-800', 'text-gray-300');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'text-white');
+                    btn.classList.add('bg-gray-800', 'text-gray-300');
+                }
+            });
+            
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'block';
+                    setTimeout(() => card.classList.add('fade-in'), 10);
+                } else {
+                    const categories = card.getAttribute('data-categories');
+                    if (categories && categories.includes(category)) {
+                        card.style.display = 'block';
+                        setTimeout(() => card.classList.add('fade-in'), 10);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        function selectForComparison(carId) {
+            if (selectedCars.includes(carId)) {
+                selectedCars = selectedCars.filter(id => id !== carId);
+            } else if (selectedCars.length < 3) {
+                selectedCars.push(carId);
+            } else {
+                alert("You can compare up to 3 cars at a time");
+                return;
+            }
+            
+            if (selectedCars.length >= 2) {
+                showComparison();
+            } else {
+                updateCompareButtons();
+            }
+        }
+
+        function updateCompareButtons() {
+            document.querySelectorAll('.car-card').forEach(card => {
+                const carId = card.id;
+                const btn = card.querySelector('button[onclick^="selectForComparison"]');
+                if (selectedCars.includes(carId)) {
+                    btn.textContent = 'Selected';
+                    btn.classList.add('bg-indigo-600');
+                    btn.classList.remove('bg-gray-800');
+                } else {
+                    btn.textContent = 'Compare';
+                    btn.classList.remove('bg-indigo-600');
+                    btn.classList.add('bg-gray-800');
+                }
+            });
+        }
+
+        function showComparison() {
+            const modal = document.getElementById('comparisonModal');
+            const content = document.getElementById('comparisonContent');
+            
+            let html = '<table class="w-full text-sm text-left">';
+            html += '<thead><tr class="border-b border-gray-700"><th class="pb-4 text-gray-400">Feature</th>';
+            
+            selectedCars.forEach(carId => {
+                const car = carData[carId];
+                html += `<th class="pb-4 text-white font-bold">${car.name}<br><span class="text-indigo-400 text-xs">${car.variant}</span></th>`;
+            });
+            html += '</tr></thead><tbody>';
+            
+            const rows = [
+                { label: 'Price (On-Road)', key: 'price', format: val => '₹' + (val/100000).toFixed(1) + 'L' },
+                { label: 'Engine', key: 'engine' },
+                { label: 'Power', key: 'power' },
+                { label: 'Mileage', key: 'mileage', format: val => val + ' kmpl', highlight: true },
+                { label: 'Safety Rating', key: 'safety', format: val => '★'.repeat(val) + '☆'.repeat(5-val) },
+                { label: 'Service Centers', key: 'service', format: val => val + '+' }
+            ];
+            
+            rows.forEach(row => {
+                html += `<tr class="border-b border-gray-800"><td class="py-3 text-gray-400">${row.label}</td>`;
+                selectedCars.forEach(carId => {
+                    const car = carData[carId];
+                    let val = car[row.key];
+                    if (row.format) val = row.format(val);
+                    const className = row.highlight ? 'text-green-400 font-bold' : 'text-gray-300';
+                    html += `<td class="py-3 ${className}">${val}</td>`;
+                });
+                html += '</tr>';
+            });
+            
+            // Pros row
+            html += '<tr class="border-b border-gray-800"><td class="py-3 text-gray-400 align-top">Key Pros</td>';
+            selectedCars.forEach(carId => {
+                const car = carData[carId];
+                html += `<td class="py-3 text-xs text-gray-300"><ul class="list-disc list-inside space-y-1">${car.pros.map(p => `<li>${p}</li>`).join('')}</ul></td>`;
+            });
+            html += '</tr>';
+            
+            html += '</tbody></table>';
+            
+            content.innerHTML = html;
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeComparison() {
+            document.getElementById('comparisonModal').classList.add('hidden');
+            selectedCars = [];
+            updateCompareButtons();
+        }
+
+        function scrollToCar(carId) {
+            const element = document.getElementById(carId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                element.classList.add('ring-2', 'ring-indigo-500', 'rounded-2xl');
+                setTimeout(() => element.classList.remove('ring-2', 'ring-indigo-500'), 2000);
+            }
+        }
+
+        function showDetails(carId) {
+            const car = carData[carId];
+            alert(`${car.name} Details:\n\n${car.description}\n\nPrice: ₹${(car.price/100000).toFixed(1)}L\nMileage: ${car.mileage} kmpl\nPower: ${car.power}\n\nPros:\n${car.pros.join('\n')}\n\nCons:\n${car.cons.join('\n')}`);
+        }
+
+        // Calculator logic
+        function updateCalculator() {
+            const distance = document.getElementById('driveDistance').value;
+            document.getElementById('distanceVal').textContent = Number(distance).toLocaleString() + ' km';
+            
+            const fuelPrices = { petrol: 105, diesel: 92, hybrid: 95 }; // Approximate
+            const trafficMultiplier = { mixed: 1, heavy: 0.85, highway: 1.15 };
+            
+            const traffic = document.getElementById('traffic').value;
+            const multiplier = trafficMultiplier[traffic];
+            
+            let costs = [];
+            
+            Object.keys(carData).forEach(key => {
+                const car = carData[key];
+                let fuelCost, serviceCost;
+                
+                // Calculate fuel cost
+                const actualMileage = car.mileage * multiplier;
+                const annualFuel = (distance / actualMileage);
+                const pricePerLitre = car.engine.includes('Hybrid') ? fuelPrices.hybrid : (car.engine.includes('Diesel') ? fuelPrices.diesel : fuelPrices.petrol);
+                fuelCost = annualFuel * pricePerLitre * 5; // 5 years
+                
+                // Estimate service costs
+                if (key === 'vitara') serviceCost = 25000;
+                else if (key === 'xuv700') serviceCost = 45000;
+                else if (key === 'kushaq') serviceCost = 40000;
+                else if (key === 'creta') serviceCost = 35000;
+                else serviceCost = 30000;
+                
+                costs.push({
+                    name: car.name,
+                    fuelCost: fuelCost,
+                    serviceCost: serviceCost,
+                    total: fuelCost + serviceCost,
+                    mileage: car.mileage
+                });
+            });
+            
+            costs.sort((a, b) => a.total - b.total);
+            
+            document.getElementById('ecoCar').textContent = costs[0].name;
+            document.getElementById('ecoCost').textContent = '₹' + (costs[0].total/100000).toFixed(1) + 'L';
+            
+            document.getElementById('expCar').textContent = costs[costs.length-1].name;
+            document.getElementById('expCost').textContent = '₹' + (costs[costs.length-1].total/100000).toFixed(1) + 'L';
+            
+            const savings = costs[costs.length-1].total - costs[0].total;
+            document.getElementById('savings').textContent = '₹' + (savings/100000).toFixed(1) + 'L';
+            
+            // Update table
+            let tableHtml = '';
+            costs.forEach((car, idx) => {
+                tableHtml += `<tr class="border-b border-gray-800 ${idx === 0 ? 'bg-green-900/10' : ''}">
+                    <td class="py-2 font-medium">${car.name}</td>
+                    <td class="py-2">₹${(car.fuelCost/100000).toFixed(1)}L</td>
+                    <td class="py-2">₹${(car.serviceCost/1000).toFixed(0)}k</td>
+                    <td class="py-2 font-bold ${idx === 0 ? 'text-green-400' : ''}">₹${(car.total/100000).toFixed(1)}L</td>
+                    <td class="py-2"><span class="px-2 py-1 rounded text-xs ${idx === 0 ? 'bg-green-500 text-white' : 'bg-gray-700'}">#${idx+1}</span></td>
+                </tr>`;
+            });
+            document.getElementById('costTable').innerHTML = tableHtml;
+        }
+
+        // Initialize calculator
+        updateCalculator();
+
+        // Add intersection observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        });
+
+        document.querySelectorAll('.car-card').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
